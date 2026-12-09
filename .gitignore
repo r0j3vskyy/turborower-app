@@ -5,5 +5,6 @@ instance/
 *.db
 *.sqlite3
 .env
+/docs/plan-lab06-v1.1.md
 
 
