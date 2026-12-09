@@ -1,9 +1,5 @@
 # Wymagania wersji 1.1
 
-> Wstępny szkic kart przygotowany na podstawie przejścia aplikacji i
-> uzgodnionego podziału. Przypisane osoby powinny zweryfikować i uzupełnić
-> własne karty przed wzajemnym przeglądem.
-
 Kolejność: F09 przed F10, ponieważ F09 wykorzystuje istniejącą trasę
 anulowania i wymaga przede wszystkim dodania akcji do ekranu aktywności,
 natomiast F10 rozszerzy obsługę zapytania i odczyt historii. Funkcje są
@@ -59,6 +55,19 @@ niezależne.
 
 | Kryterium | Stan początkowy | Działanie | Oczekiwany wynik |
 |---|---|---|---|
-| F10-K1 typowy | Historia użytkownika zawiera zakończone przejazdy z 2026-12-10 i 2026-12-11; co najmniej jeden inny użytkownik ma przejazd z 2026-12-10. | Zalogowany użytkownik wybiera 2026-12-10 i zatwierdza filtr. | Lista pokazuje wyłącznie własne przejazdy zakończone 2026-12-10; suma opłat odpowiada tylko pokazanym przejazdom. |
+| F10-K1 typowy | Historia użytkownika zawiera zakończone przejazdy z 2026-12-08 i 2026-12-09; co najmniej jeden inny użytkownik ma przejazd z 2026-12-09. | Zalogowany użytkownik wybiera 2026-12-09 i zatwierdza filtr. | Lista pokazuje wyłącznie własne przejazdy zakończone 2026-12-09; suma opłat odpowiada tylko pokazanym przejazdom. |
 | F10-K2 błędny | Historia użytkownika zawiera co najmniej jeden zakończony przejazd. | Użytkownik wysyła niepoprawną datę, np. `2026-02-30`. | Aplikacja pokazuje komunikat „Podaj prawidłową datę”, nie zwraca błędu serwera, nie stosuje filtra i pokazuje pełną historię zalogowanego użytkownika. |
-| F10-K3 brzegowy | Historia użytkownika zawiera przejazdy, ale nie ma żadnego zakończonego w wybranym dniu. | Użytkownik wybiera poprawną datę bez przejazdów i zatwierdza filtr. | Lista jest pusta, pokazuje komunikat „Brak przejazdów w wybranym dniu.”, a suma widocznych opłat wynosi `0,00 zł`. |
+| F10-K3 brzegowy | Historia użytkownika zawiera przejazdy, ale nie ma żadnego zakończonego w wybranym dniu. | Użytkownik wybiera poprawną datę bez przejazdów i zatwierdza filtr. | Lista jest pusta, pokazuje informację „Brak przejazdów w wybranym dniu.”, a suma widocznych opłat wynosi `0,00 zł`. |
+
+## Wybrane kryteria i sposób ich sprawdzenia
+
+- **Damian — F09-K1:** na testowej bazie przygotować konto z jedną aktywną
+  rezerwacją pojazdu `RESERVED`, bez otwartej usterki. Zalogować się, otworzyć
+  `/activity` i anulować tę rezerwację. Sprawdzić komunikat, brak rezerwacji
+  na ekranie po odświeżeniu oraz w bazie status rezerwacji `CANCELLED` i
+  status pojazdu `AVAILABLE`.
+- **Adrian — F10-K1:** na testowej bazie przygotować dla zalogowanego
+  użytkownika zakończone przejazdy z 2026-12-08 i 2026-12-09 oraz dla innego
+  użytkownika przejazd z 2026-12-09. Wybrać 2026-12-09 w historii. Sprawdzić,
+  że widoczne są tylko przejazdy pierwszego użytkownika z tego dnia i że
+  suma opłat jest równa sumie kosztów widocznych rekordów.
