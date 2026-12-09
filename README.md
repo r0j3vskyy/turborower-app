@@ -85,6 +85,7 @@ osobę odpowiedzialną, a gotową zmianę druga osoba sprawdza przed scaleniem.
 - [Przepływ funkcji F03](docs/przeplywy.md)
 - [Decyzja 001: rezerwacja pojazdu](docs/decyzje/001-rezerwacja-pojazdu.md)
 - [Instrukcje dla agentów](AGENTS.md)
+- [Wymagania wersji 1.1 (Lab 06)](docs/wymagania-v1.1.md)
 
 ## Uruchomienie aplikacji v1.0.0
 
