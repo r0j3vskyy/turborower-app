@@ -33,9 +33,9 @@ niezależne.
 
 | Kryterium | Stan początkowy | Działanie | Oczekiwany wynik |
 |---|---|---|---|
-| F09-K1 typowy | Zalogowany użytkownik ma jedną aktywną rezerwację pojazdu o statusie `RESERVED`; brak otwartych usterek blokujących pojazd. | Użytkownik wybiera „Anuluj rezerwację” przy tej rezerwacji na ekranie aktywności. | Aplikacja potwierdza anulowanie; rezerwacja przestaje być aktywna, a pojazd otrzymuje status `AVAILABLE`. |
-| F09-K2 błędny | Użytkownik A ma aktywną rezerwację pojazdu; użytkownik B jest zalogowany na własnym koncie. | Użytkownik B wysyła żądanie anulowania identyfikatora rezerwacji użytkownika A. | Aplikacja odrzuca żądanie i pokazuje komunikat o braku aktywnej rezerwacji; rezerwacja A pozostaje aktywna, a pojazd pozostaje `RESERVED`. |
-| F09-K3 brzegowy | Użytkownik ma dwie aktywne rezerwacje na dwa różne pojazdy. | Użytkownik anuluje jedną, wskazaną rezerwację. | Anulowana zostaje tylko wskazana rezerwacja i jej pojazd zostaje zwolniony; druga rezerwacja nadal jest aktywna, a jej pojazd pozostaje `RESERVED`. |
+| F09-K1 typowy | Zalogowany użytkownik ma jedną aktywną rezerwację pojazdu o statusie `RESERVED`; brak otwartych usterek blokujących pojazd. | Użytkownik wybiera „Anuluj rezerwację” przy tej rezerwacji na ekranie aktywności. | Aplikacja pokazuje potwierdzenie; rezerwacja przestaje być aktywna, jej karta znika z aktywności, a pojazd otrzymuje status `AVAILABLE`. |
+| F09-K2 błędny | Użytkownik A ma aktywną rezerwację pojazdu; użytkownik B jest zalogowany na własnym koncie. | Użytkownik B wysyła żądanie anulowania identyfikatora rezerwacji użytkownika A. | Aplikacja odrzuca żądanie i pokazuje komunikat „Nie znaleziono aktywnej rezerwacji.”; rezerwacja A pozostaje aktywna, a pojazd pozostaje `RESERVED`. |
+| F09-K3 brzegowy | Użytkownik ma dwie aktywne rezerwacje na dwa różne pojazdy o statusie `RESERVED`; oba pojazdy nie mają otwartych usterek blokujących ich zwolnienie. | Użytkownik anuluje jedną, wskazaną rezerwację. | Anulowana zostaje tylko wskazana rezerwacja i jej pojazd otrzymuje status `AVAILABLE`; druga rezerwacja nadal jest aktywna, a jej pojazd pozostaje `RESERVED`. |
 
 ## F10 - Filtrowanie historii przejazdów po dacie
 
@@ -59,6 +59,6 @@ niezależne.
 
 | Kryterium | Stan początkowy | Działanie | Oczekiwany wynik |
 |---|---|---|---|
-| F10-K1 typowy | Historia użytkownika zawiera zakończone przejazdy z 10 i 11 grudnia 2026 r.; co najmniej jeden inny użytkownik ma przejazd z 10 grudnia. | Zalogowany użytkownik wybiera 10 grudnia i zatwierdza filtr. | Lista pokazuje wyłącznie własne przejazdy zakończone 10 grudnia; suma opłat odpowiada tylko pokazanym przejazdom. |
-| F10-K2 błędny | Historia użytkownika zawiera co najmniej jeden zakończony przejazd. | Użytkownik wysyła niepoprawną datę, np. `2026-02-30`. | Aplikacja pokazuje komunikat „Podaj prawidłową datę”, nie zwraca błędu serwera i nie przedstawia nieprzefiltrowanej listy jako poprawnego wyniku filtra. |
-| F10-K3 brzegowy | Historia użytkownika zawiera przejazdy, ale nie ma żadnego zakończonego w wybranym dniu. | Użytkownik wybiera poprawną datę bez przejazdów i zatwierdza filtr. | Lista pokazuje informację o braku przejazdów w tym dniu, a suma widocznych opłat wynosi `0,00 zł`. |
+| F10-K1 typowy | Historia użytkownika zawiera zakończone przejazdy z 2026-12-10 i 2026-12-11; co najmniej jeden inny użytkownik ma przejazd z 2026-12-10. | Zalogowany użytkownik wybiera 2026-12-10 i zatwierdza filtr. | Lista pokazuje wyłącznie własne przejazdy zakończone 2026-12-10; suma opłat odpowiada tylko pokazanym przejazdom. |
+| F10-K2 błędny | Historia użytkownika zawiera co najmniej jeden zakończony przejazd. | Użytkownik wysyła niepoprawną datę, np. `2026-02-30`. | Aplikacja pokazuje komunikat „Podaj prawidłową datę”, nie zwraca błędu serwera, nie stosuje filtra i pokazuje pełną historię zalogowanego użytkownika. |
+| F10-K3 brzegowy | Historia użytkownika zawiera przejazdy, ale nie ma żadnego zakończonego w wybranym dniu. | Użytkownik wybiera poprawną datę bez przejazdów i zatwierdza filtr. | Lista jest pusta, pokazuje komunikat „Brak przejazdów w wybranym dniu.”, a suma widocznych opłat wynosi `0,00 zł`. |
